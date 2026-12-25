@@ -4,12 +4,26 @@ layout: default
 <article>
   <header class="post-head">
     <h1>{{ page.title | escape }}</h1>
-    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y-%m-%d' }}</time>
+    <p class="meta">
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%Y-%m-%d' }}</time>
+      {% for tag in page.tags %}
+      <a href="{{ '/tags/' | relative_url }}#{{ tag | uri_escape }}">#{{ tag | escape }}</a>
+      {% endfor %}
+    </p>
   </header>
 
   <div class="text">
     {{ content }}
   </div>
 </article>
+
+<nav class="near" aria-label="前后文章">
+  {% if page.previous %}
+  <a href="{{ page.previous.url | relative_url }}"><span>上一篇</span>{{ page.previous.title | escape }}</a>
+  {% endif %}
+  {% if page.next %}
+  <a class="newer" href="{{ page.next.url | relative_url }}"><span>下一篇</span>{{ page.next.title | escape }}</a>
+  {% endif %}
+</nav>
 
 <p class="back"><a href="{{ '/' | relative_url }}">← 所有文章</a></p>

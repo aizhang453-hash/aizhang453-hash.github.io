@@ -5,9 +5,17 @@ description: 写写做游戏、学编程的过程，也记点别的。
 
 lang: zh-CN
 github_name: aizhang453-hash
+url: https://aizhang453-hash.github.io
 
 # 文章的网址: 文件名 2026-12-24-hello.md 会变成 /posts/hello/
 permalink: /posts/:title/
+
+# GitHub 的电脑用的是世界标准时间, 可能比你那边慢。不加这一行, 刚写好的文章会被当成"将来的", 不显示
+future: true
+
+# 自动生成 RSS (/feed.xml), 让读者用阅读软件订阅
+plugins:
+  - jekyll-feed
 
 # 没写明用哪种页面样子的文件, 按这里的来 (这样每篇文章开头只要写标题)
 defaults:

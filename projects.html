@@ -1,0 +1,12 @@
+---
+title: 作品
+permalink: /projects/
+---
+<ul class="projects">
+  {% for project in site.data.projects %}
+  <li>
+    <h2><a href="{{ project.url | escape }}">{{ project.name | escape }}</a></h2>
+    <p>{{ project.note | escape }}</p>
+  </li>
+  {% endfor %}
+</ul>

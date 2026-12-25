@@ -1,0 +1,90 @@
+# 写作后台 (/admin/) 的设置: 能改哪些内容, 每样内容有哪些格子要填。
+
+backend:
+  name: github
+  repo: aizhang453-hash/aizhang453-hash.github.io
+  branch: main
+  auth_methods: [token]   # 用自己在 GitHub 生成的钥匙登录
+
+site_url: https://aizhang453-hash.github.io
+
+# 上传的图片放在哪里
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+# 图片自动缩小, 顺便去掉照片里藏着的拍摄信息 (比如拍照的地点)
+media_libraries:
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2048
+        height: 2048
+  stock_assets:
+    providers: []   # 不显示网上的图库, 选图片时界面简单一点
+
+output:
+  omit_empty_optional_fields: true   # 没填的格子就不写进文件
+
+collections:
+  - name: posts
+    label: 文章
+    label_singular: 文章
+    folder: _posts
+    create: true
+    # 文件名自动用日期和时间, 例如 2026-12-25-20261225-1030.md, 网址就是 /posts/20261225-1030/
+    slug:
+      template: "{{date | date('YYYY-MM-DD')}}-{{date | date('YYYYMMDD-HHmm')}}"
+      editable: false
+    preview_path: "posts/{{date | date('YYYYMMDD-HHmm')}}/"
+    summary: "{{title}}"
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    fields:
+      - { name: title, label: 标题, widget: string }
+      - name: date
+        label: 日期
+        widget: datetime
+        format: YYYY-MM-DD HH:mm
+        default: "{{now}}"
+      - name: tags
+        label: 标签
+        widget: list
+        required: false
+        hint: 比如 游戏、编程。可以不填。
+      - name: published
+        label: 在网站上显示
+        widget: boolean
+        default: true
+        required: false
+        hint: 没写完可以先关掉。注意仓库是公开的，关掉以后别人还是能在 GitHub 上找到这篇，私密的内容不要写在这里。
+      - { name: body, label: 正文, widget: markdown }
+
+  - name: pages
+    label: 其他页面
+    files:
+      - name: about
+        label: 关于我
+        file: about.md
+        fields:
+          - { name: title, label: 标题, widget: string }
+          - { name: permalink, label: 网址, widget: hidden, default: /about/ }
+          - { name: body, label: 正文, widget: markdown }
+      - name: projects
+        label: 作品
+        file: _data/projects.yml
+        fields:
+          - name: projects
+            label: 作品
+            label_singular: 作品
+            widget: list
+            root: true
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: 名字, widget: string }
+              - { name: url, label: 网址, widget: string, type: url }
+              - { name: note, label: 一句话介绍, widget: string }

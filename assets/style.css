@@ -79,9 +79,30 @@ main { padding: 2rem 0 3rem; }
 .text pre code { padding: 0; background: none; }
 .text table { display: block; border-collapse: collapse; overflow-x: auto; }
 .text th, .text td { padding: 0.4rem 0.8rem; border-bottom: 1px solid var(--line); text-align: left; }
-.back { margin-top: 3rem; }
+.meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; margin: 0; }
+.meta a { color: var(--soft); font-size: 0.9375rem; text-decoration: none; }
+.meta a:hover { color: var(--accent); text-decoration: underline; }
 
-.bottom { padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+/* 文章底部: 上一篇在左, 下一篇在右 */
+.near { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3.5rem; }
+.near a { text-decoration: none; }
+.near a:hover { text-decoration: underline; }
+.near span { display: block; color: var(--soft); font-size: 0.9375rem; }
+.near .newer { grid-column: 2; text-align: right; }
+.back { margin-top: 2rem; }
+
+/* 作品页 */
+.projects { margin: 0; padding: 0; list-style: none; }
+.projects li { margin-bottom: 2rem; }
+.projects h2 { margin: 0; font-size: 1.25rem; }
+.projects p { margin: 0.25rem 0 0; }
+
+/* 标签页 */
+.tag-list { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; }
+.plain { margin: 0; padding: 0; list-style: none; }
+.plain li { display: grid; grid-template-columns: 7rem 1fr; align-items: baseline; margin-bottom: 0.5rem; }
+
+.bottom { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); font-size: 0.9375rem; }
 .bottom a { color: var(--soft); }
 
 /* 手机这种窄屏幕: 日期放到标题上面 */
