@@ -1,0 +1,7 @@
+# 草稿只留在自己电脑上, 不上传 (这个仓库是公开的)
+_drafts/
+
+# 自动生成的网页, 不用上传
+_site/
+.jekyll-cache/
+.sass-cache/

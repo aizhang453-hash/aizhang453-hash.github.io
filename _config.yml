@@ -1,0 +1,27 @@
+# 博客的设置。改完上传, 一两分钟后网站就会更新。
+
+title: 我的博客
+description: 写写做游戏、学编程的过程，也记点别的。
+
+lang: zh-CN
+github_name: aizhang453-hash
+
+# 文章的网址: 文件名 2026-12-24-hello.md 会变成 /posts/hello/
+permalink: /posts/:title/
+
+# 没写明用哪种页面样子的文件, 按这里的来 (这样每篇文章开头只要写标题)
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+# 这些文件不做成网页
+exclude:
+  - README.md

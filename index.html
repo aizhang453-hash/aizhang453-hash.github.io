@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<p class="intro">{{ site.description | escape }}</p>
+
+<ul class="posts">
+  {% for post in site.posts %}
+  <li>
+    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</time>
+    <div>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+      <p>{{ post.excerpt | strip_html | truncate: 90 }}</p>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
